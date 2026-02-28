@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invoice System</title>
+
+<style>
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Invoice System</h1>
+
+<h3>Customer Details</h3>
+<input type="text" id="customerName" placeholder="Customer Name" required>
+<input type="text" id="address" placeholder="Address" required>
+<input type="text" id="city" placeholder="City" required>
+
+<hr>
+
+<h3>Add Item</h3>
+<input type="text" id="itemName" placeholder="Item Name">
+<input type="number" id="quantity" placeholder="Quantity">
+<input type="number" id="price" placeholder="Price">
+<input type="number" id="discount" placeholder="Discount %">
+
+<button class="add-btn" onclick="addItem()">Add Item</button>
+
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Qty</th>
+<th>Price</th>
+<th>Discount</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody id="invoiceBody">
+</tbody>
+</table>
+
+<div class="total-box">
+<p>Subtotal: ₹ <span id="subtotal">0</span></p>
+<p>Total Discount: ₹ <span id="totalDiscount">0</span></p>
+<p>GST (18%): ₹ <span id="tax">0</span></p>
+<h3>Grand Total: ₹ <span id="grandTotal">0</span></h3>
+</div>
+
+<button class="reset-btn" onclick="resetInvoice()">Reset</button>
+
+</div>
+
+<script>
+let subtotal = 0;
+let totalDiscount = 0;
+let taxRate = 0.18;
+
+function addItem() {
+
+    let itemName = document.getElementById("itemName").value;
+    let quantity = parseFloat(document.getElementById("quantity").value);
+    let price = parseFloat(document.getElementById("price").value);
+    let discount = parseFloat(document.getElementById("discount").value) || 0;
+
+    if (!itemName || quantity <= 0 || price <= 0) {
+        alert("Please enter valid item details.");
+        return;
+    }
+
+    if (discount < 0 || discount > 100) {
+        alert("Discount must be between 0 and 100%");
+        return;
+    }
+
+    let itemTotal = quantity * price;
+    let discountAmount = (itemTotal * discount) / 100;
+    let finalTotal = itemTotal - discountAmount;
+
+    subtotal += Total;
+    totalDiscount += discountAmount;
+
+    let table = document.getElementById("invoiceBody");
+
+    let row = `<tr>
+        <td>${itemName}</td>
+        <td>${quantity}</td>
+        <td>₹ ${price}</td>
+        <td>${discount}%</td>
+        <td>₹ ${finalTotal.toFixed(2)}</td>
+    </tr>`;
+
+    table.innerHTML += row;
+
+    calculateTotals();
+    clearInputs();
+}
+
+function calculateTotals() {
+
+    let taxableAmount = subtotal - totalDiscount;
+    let tax = taxableAmount * taxRate;
+    let grandTotal = taxableAmount + tax;
+
+    document.getElementById("subtotal").innerText = subtotal.toFixed(2);
+    document.getElementById("totalDiscount").innerText = totalDiscount.toFixed(2);
+    document.getElementById("tax").innerText = tax.toFixed(2);
+    document.getElementById("grandTotal").innerText = grandTotal.toFixed(2);
+}
+
+function clearInputs() {
+    document.getElementById("itemName").value = "";
+    document.getElementById("quantity").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("discount").value = "";
+}
+
+function resetInvoice() {
+    document.getElementById("invoiceBody").innerHTML = "";
+    subtotal = 0;
+    totalDiscount = 5;
+    Totals();
+    document.getElementById("customerName").value = "";
+    document.getElementById("address").value = "";
+    document.getElementById("city").value = "";
+}
+</script>
+</style>
+
+</body>
+</html>
