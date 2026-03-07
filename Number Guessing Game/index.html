@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Number Guessing Game</title>
+</head>
+<body>
+    <h1 class="text 3xl font-bold  underline">again! </h1>
+    <h1 class="text 5xl font-bold  underline">Guess my number</h1>
+    <h1 class="text 2xl font-bold  underline"><detween 1and 20>></detween></h1>
+
+    <h2 class="text 2xl font-bold  underline"><detween 1and 20>correct number!</detween></h2>
+    <h2 class="text 2xl font-bold  underline"><detween 1and 20>score!</detween></h2>
+    <h2 class="text 2xl font-bold  underline"><detween 1and 20>highscore</detween></h2>
+
+
+<button class="bg-violet-500 hover:bg-violet-600 focus:outline-2 focus:outline-offset-2 focus:outline-violet-500 active:bg-violet-700 ...">
+check
+<div class="border-4 border-indigo-500/100 ..."></div>
+
+<div class="container">
+
+<h1>Number Guessing Game</h1>
+<p>Guess a number between <b>1 and 20</b></p>
+
+<input type="number" id="guessInput" placeholder="Enter your guess">
+
+<div class="buttons">
+<button onclick="submitGuess()">Submit Guess</button>
+<button onclick="resetGame()">New Game</button>
+</div>
+
+<div class="game-info">
+
+<p id="feedback">Start guessing...</p>
+
+<p>Attempts: <span id="attemptsDisplay">0</span></p>
+
+<p>Previous Guesses:</p>
+<div id="previousGuesses"></div>
+
+</button>
+</div>
+<script src="scrip.js"></script>
+</body>
+</html>
